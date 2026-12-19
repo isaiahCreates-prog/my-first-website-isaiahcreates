@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1265e9">
+  <title>Fun Facts IsaiahCreates</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --blue: #1265e9;
+      --blue-dark: #0849b8;
+      --ink: #14213d;
+      --muted: #64748b;
+      --pale: #eef5ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 15% 15%, #dceaff 0, transparent 30%),
+        radial-gradient(circle at 90% 85%, #e5efff 0, transparent 28%),
+        #f8fbff;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+    }
+
+    .page {
+      width: min(100%, 680px);
+      text-align: center;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 34px;
+      color: var(--blue-dark);
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--blue);
+      color: white;
+      font-size: 1.15rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 8vw, 4rem);
+      line-height: 1.05;
+      letter-spacing: -0.06em;
+    }
+
+    h1 span {
+      color: var(--blue);
+    }
+
+    .intro {
+      max-width: 470px;
+      margin: 16px auto 30px;
+      color: var(--muted);
+      font-size: clamp(1rem, 3vw, 1.1rem);
+      line-height: 1.6;
+    }
+
+    .fact-card {
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: clamp(24px, 7vw, 52px);
+      border: 1px solid #e0eaff;
+      border-radius: 28px;
+      background: #fff;
+      box-shadow: 0 20px 60px rgb(26 83 165 / 10%);
+    }
+
+    .category {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 22px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: var(--pale);
+      color: var(--blue-dark);
+      font-size: 0.8rem;
+      font-weight: 750;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .fact {
+      margin: 0;
+      font-size: clamp(1.25rem, 4.5vw, 1.8rem);
+      font-weight: 650;
+      line-height: 1.5;
+      letter-spacing: -0.025em;
+    }
+
+    button {
+      min-height: 54px;
+      margin-top: 24px;
+      padding: 0 25px;
+      border: 0;
+      border-radius: 15px;
+      background: var(--blue);
+      box-shadow: 0 8px 20px rgb(18 101 233 / 23%);
+      color: #fff;
+      cursor: pointer;
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 750;
+      transition: background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      background: var(--blue-dark);
+      box-shadow: 0 11px 24px rgb(18 101 233 / 30%);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button:focus-visible {
+      outline: 3px solid #8bb8ff;
+      outline-offset: 4px;
+    }
+
+    .hint {
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media (max-width: 420px) {
+      body {
+        padding: 20px;
+      }
+
+      .brand {
+        margin-bottom: 26px;
+      }
+
+      .fact-card {
+        min-height: 240px;
+        border-radius: 22px;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="brand" aria-label="IsaiahCreates">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span>IsaiahCreates</span>
+    </div>
+
+    <h1>A little spark of <span>inspiration.</span></h1>
+    <p class="intro">
+      Fresh facts about design, AI, and creativity. Curiosity makes
+      everything more interesting.
+    </p>
+
+    <section class="fact-card" aria-label="Random fun fact">
+      <div class="category" id="category">✨ Design</div>
+      <p class="fact" id="fact" aria-live="polite" aria-atomic="true">
+        Loading a little inspiration...
+      </p>
+    </section>
+
+    <button id="next-fact" type="button">Show me another fact <span aria-hidden="true">→</span></button>
+    <p class="hint">One click, one new idea.</p><p class="hint">Built by Agbetuyi Isaiah with GitHub Copilot in Codespaces for #MyFirstWebsite</p>
+  </main>
+
+  <script>
+    const facts = [
+      {
+        category: "Design",
+        icon: "🎨",
+        text: "The familiar Helvetica typeface was released in 1957. It was originally called Neue Haas Grotesk."
+      },
+      {
+        category: "Design",
+        icon: "🖍️",
+        text: "In digital screens, red, green, and blue light combine to create other colors. This is called the RGB color model."
+      },
+      {
+        category: "Design",
+        icon: "🔤",
+        text: "A typeface is a family of lettering designs; a font is a particular style or size within that family."
+      },
+      {
+        category: "Design",
+        icon: "📐",
+        text: "The word “pixel” is short for “picture element”. It is one of the tiny building blocks of a digital image."
+      },
+      {
+        category: "AI",
+        icon: "🤖",
+        text: "The term “artificial intelligence” was used for the 1956 Dartmouth Summer Research Project, an early AI gathering."
+      },
+      {
+        category: "AI",
+        icon: "🧠",
+        text: "A perceptron, an early type of artificial neuron, was introduced by psychologist Frank Rosenblatt in 1958."
+      },
+      {
+        category: "AI",
+        icon: "💬",
+        text: "Chatbots are much older than modern AI assistants: ELIZA, an early text based program, was created in the 1960s."
+      },
+      {
+        category: "AI",
+        icon: "✨",
+        text: "AI can generate images, text, and music by learning patterns from examples, but its outputs still need human judgment."
+      },
+      {
+        category: "Creativity",
+        icon: "💡",
+        text: "The word “brainstorm” was popularized as a creative problem solving technique by advertising executive Alex Osborn."
+      },
+      {
+        category: "Creativity",
+        icon: "🧩",
+        text: "A simple constraint, like using only two colors can give a creative project a clear place to begin."
+      },
+      {
+        category: "Creativity",
+        icon: "📝",
+        text: "Keeping a sketchbook lets you collect ideas before you know exactly what they might become."
+      },
+      {
+        category: "Creativity",
+        icon: "🌱",
+        text: "Taking a short break can help you return to a creative problem with a fresh perspective."
+      }
+    ];
+
+    const categoryElement = document.getElementById("category");
+    const factElement = document.getElementById("fact");
+    const button = document.getElementById("next-fact");
+    let previousIndex = -1;
+
+    function showRandomFact() {
+      let index;
+
+      do {
+        index = Math.floor(Math.random() * facts.length);
+      } while (facts.length > 1 && index === previousIndex);
+
+      previousIndex = index;
+      const fact = facts[index];
+
+      categoryElement.textContent = `${fact.icon} ${fact.category}`;
+      factElement.textContent = fact.text;
+    }
+
+    button.addEventListener("click", showRandomFact);
+    showRandomFact();
+  </script>
+</body>
+</html>
